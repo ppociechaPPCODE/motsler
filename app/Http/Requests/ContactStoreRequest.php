@@ -23,7 +23,8 @@ class ContactStoreRequest extends FormRequest
                 'name' => ['nullable', 'string', 'max:200'],
                 'email' => ['nullable', 'email', 'max:255'],
                 'message' => ['nullable', 'string', 'max:5000'],
-                'privacy_accept' => ['accepted'],
+                'marketing_email_consent' => ['nullable', 'boolean'],
+                'phone_contact_consent' => ['nullable', 'boolean'],
             ];
         }
 

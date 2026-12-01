@@ -121,11 +121,15 @@
                                 <textarea class="min-h-[6rem] w-full rounded-xl border border-[#cbd2d9] bg-white px-4 py-3 text-sm text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" id="cb-message" name="message" maxlength="5000" placeholder="{{ __('contact_page.form_message_placeholder') }}">{{ old('message') }}</textarea>
                                 @error('message')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                             </div>
+                            <p class="text-xs leading-relaxed text-zinc-600">{{ __('contact_page.callback_info') }}<a href="{{ locale_route('privacy', ['locale' => $l]) }}" class="font-medium text-primary underline">{{ __('footer.privacy') }}</a>.</p>
                             <div class="flex items-start gap-3">
-                                <input class="mt-1 h-4 w-4 shrink-0 rounded border-[#cbd2d9] text-primary focus:ring-primary" id="cb-privacy" name="privacy_accept" type="checkbox" value="1" {{ old('privacy_accept') ? 'checked' : '' }} required>
-                                <label class="text-xs leading-snug text-zinc-700" for="cb-privacy">{{ __('form.privacy_accept') }}. <a href="{{ locale_route('privacy', ['locale' => $l]) }}" class="font-medium text-primary underline">{{ __('footer.privacy') }}</a>.</label>
+                                <input class="mt-1 h-4 w-4 shrink-0 rounded border-[#cbd2d9] text-primary focus:ring-primary" id="cb-marketing-email" name="marketing_email_consent" type="checkbox" value="1" {{ old('marketing_email_consent') ? 'checked' : '' }}>
+                                <label class="text-xs leading-snug text-zinc-700" for="cb-marketing-email">{{ __('contact_page.callback_consent_email') }}</label>
                             </div>
-                            @error('privacy_accept')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
+                            <div class="flex items-start gap-3">
+                                <input class="mt-1 h-4 w-4 shrink-0 rounded border-[#cbd2d9] text-primary focus:ring-primary" id="cb-phone-contact" name="phone_contact_consent" type="checkbox" value="1" {{ old('phone_contact_consent') ? 'checked' : '' }}>
+                                <label class="text-xs leading-snug text-zinc-700" for="cb-phone-contact">{{ __('contact_page.callback_consent_phone') }}</label>
+                            </div>
                             <button class="w-full rounded-full bg-accent py-4 text-center text-sm font-bold uppercase tracking-wide text-white shadow-lg shadow-black/20 transition hover:bg-accent/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="submit">{{ __('contact_page.form_submit') }}</button>
                             <p class="text-center text-[0.7rem] leading-relaxed text-zinc-500">{{ __('contact_page.form_micro') }}</p>
                         </form>
