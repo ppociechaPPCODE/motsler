@@ -25,6 +25,7 @@ class ContactStoreRequest extends FormRequest
                 'message' => ['nullable', 'string', 'max:5000'],
                 'marketing_email_consent' => ['nullable', 'boolean'],
                 'phone_contact_consent' => ['nullable', 'boolean'],
+                'source' => ['nullable', 'string', 'max:50'],
             ];
         }
 
@@ -35,6 +36,7 @@ class ContactStoreRequest extends FormRequest
             'phone' => ['nullable', 'string', 'max:50'],
             'message' => ['required', 'string', 'max:5000'],
             'privacy_accept' => ['accepted'],
+            'source' => ['nullable', 'string', 'max:50'],
         ];
     }
 }

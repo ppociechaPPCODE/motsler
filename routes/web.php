@@ -21,6 +21,9 @@ Route::get('/', [HomeController::class, 'index'])
     ->name('home');
 
 Route::get('/robots.txt', function (): \Illuminate\Http\Response {
+    if (! app()->environment('production')) {
+        return response("User-agent: *\nDisallow: /\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
     $base = rtrim((string) config('app.url'), '/');
     if ($base === '') {
         $base = rtrim(request()->getSchemeAndHttpHost(), '/');

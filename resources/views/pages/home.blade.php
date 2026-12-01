@@ -1,9 +1,6 @@
 @extends('layouts.app')
-@section('title', __('offer_dpf.seo_title'))
-@section('meta_description', __('offer_dpf.seo_description'))
-@push('head')
-    <meta name="keywords" content="{{ __('offer_dpf.seo_keywords') }}">
-@endpush
+@section('title', __('home.seo_title'))
+@section('meta_description', __('home.seo_description'))
 @section('content')
 @php
     $l = app()->getLocale();
@@ -462,6 +459,17 @@
                         @error('phone')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
+                        <label class="sr-only" for="home-ce-source">{{ __('form.source_label') }}</label>
+                        <select class="home-ce-input mt-4 w-full rounded-lg border border-[#cbd2d9] bg-white px-4 py-3.5 text-sm text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" id="home-ce-source" name="source">
+                            <option value="">{{ __('form.source_label') }}</option>
+                            <option value="google" {{ old('source') === 'google' ? 'selected' : '' }}>{{ __('form.source_google') }}</option>
+                            <option value="social" {{ old('source') === 'social' ? 'selected' : '' }}>{{ __('form.source_social') }}</option>
+                            <option value="youtube" {{ old('source') === 'youtube' ? 'selected' : '' }}>{{ __('form.source_youtube') }}</option>
+                            <option value="ai" {{ old('source') === 'ai' ? 'selected' : '' }}>{{ __('form.source_ai') }}</option>
+                            <option value="referral" {{ old('source') === 'referral' ? 'selected' : '' }}>{{ __('form.source_referral') }}</option>
+                            <option value="trade_fairs" {{ old('source') === 'trade_fairs' ? 'selected' : '' }}>{{ __('form.source_trade_fairs') }}</option>
+                            <option value="other" {{ old('source') === 'other' ? 'selected' : '' }}>{{ __('form.source_other') }}</option>
+                        </select>
                         <label class="sr-only" for="home-ce-message">{{ __('home.ce_placeholder_message') }}</label>
                         <textarea class="home-ce-input mt-4 min-h-[8rem] w-full rounded-lg border border-[#cbd2d9] bg-white px-4 py-3.5 text-sm text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" id="home-ce-message" name="message" required maxlength="5000" placeholder="{{ __('home.ce_placeholder_message') }}" aria-describedby="home-ce-js-err-message">{{ old('message') }}</textarea>
                         @error('message')

@@ -11,6 +11,9 @@
     @if ($phone)
         <p><strong>{{ __('contact.mail_field_phone') }}</strong> {{ $phone }}</p>
     @endif
+    @if ($source)
+        <p><strong>{{ __('contact.mail_field_source') }}</strong> {{ __('form.source_'.$source, $source) }}</p>
+    @endif
     <p><strong>{{ __('contact.mail_field_message') }}</strong></p>
     <p style="white-space: pre-wrap;">{{ $messageBody !== '' ? $messageBody : '—' }}</p>
 </body>

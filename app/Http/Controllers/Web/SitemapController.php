@@ -10,7 +10,6 @@ class SitemapController extends Controller
 {
     public function __invoke(): Response
     {
-        $lastmod = now()->toAtomString();
         $locales = array_keys(config('app.supported_locales', []));
 
         $suffixes = [
@@ -25,24 +24,24 @@ class SitemapController extends Controller
 
         $byLoc = [];
 
-        $merge = function (string $loc, string $lm) use (&$byLoc): void {
-            if (! isset($byLoc[$loc]) || strcmp($lm, $byLoc[$loc]) > 0) {
+        $merge = function (string $loc, ?string $lm = null) use (&$byLoc): void {
+            if (! isset($byLoc[$loc]) || ($lm !== null && strcmp($lm, (string) $byLoc[$loc]) > 0)) {
                 $byLoc[$loc] = $lm;
             }
         };
 
-        $merge(route('home'), $lastmod);
+        $merge(route('home'));
 
         foreach ($locales as $locale) {
             if ($locale === 'pl') {
                 continue;
             }
-            $merge(route("{$locale}.home"), $lastmod);
+            $merge(route("{$locale}.home"));
         }
 
         foreach ($locales as $locale) {
             foreach ($suffixes as $suffix) {
-                $merge(route("{$locale}.{$suffix}"), $lastmod);
+                $merge(route("{$locale}.{$suffix}"));
             }
         }
 
@@ -54,8 +53,7 @@ class SitemapController extends Controller
 
         foreach ($posts as $post) {
             $loc = locale_route('blog.show', ['locale' => $post->locale, 'slug' => $post->slug]);
-            $lm = $post->published_at?->toAtomString() ?? $lastmod;
-            $merge($loc, $lm);
+            $merge($loc, $post->published_at?->toAtomString());
         }
 
         ksort($byLoc);
@@ -64,7 +62,9 @@ class SitemapController extends Controller
         foreach ($byLoc as $loc => $lm) {
             $lines[] = '  <url>';
             $lines[] = '    <loc>'.htmlspecialchars($loc, ENT_XML1 | ENT_COMPAT, 'UTF-8').'</loc>';
-            $lines[] = '    <lastmod>'.htmlspecialchars($lm, ENT_XML1 | ENT_COMPAT, 'UTF-8').'</lastmod>';
+            if ($lm !== null) {
+                $lines[] = '    <lastmod>'.htmlspecialchars($lm, ENT_XML1 | ENT_COMPAT, 'UTF-8').'</lastmod>';
+            }
             $lines[] = '  </url>';
         }
         $lines[] = '</urlset>';

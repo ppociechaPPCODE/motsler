@@ -117,6 +117,19 @@
                                 </div>
                             </div>
                             <div>
+                                <label class="sr-only" for="cb-source">{{ __('form.source_label') }}</label>
+                                <select class="w-full rounded-xl border border-[#cbd2d9] bg-white px-4 py-3 text-sm text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" id="cb-source" name="source">
+                                    <option value="">{{ __('form.source_label') }}</option>
+                                    <option value="google" {{ old('source') === 'google' ? 'selected' : '' }}>{{ __('form.source_google') }}</option>
+                                    <option value="social" {{ old('source') === 'social' ? 'selected' : '' }}>{{ __('form.source_social') }}</option>
+                                    <option value="youtube" {{ old('source') === 'youtube' ? 'selected' : '' }}>{{ __('form.source_youtube') }}</option>
+                                    <option value="ai" {{ old('source') === 'ai' ? 'selected' : '' }}>{{ __('form.source_ai') }}</option>
+                                    <option value="referral" {{ old('source') === 'referral' ? 'selected' : '' }}>{{ __('form.source_referral') }}</option>
+                                    <option value="trade_fairs" {{ old('source') === 'trade_fairs' ? 'selected' : '' }}>{{ __('form.source_trade_fairs') }}</option>
+                                    <option value="other" {{ old('source') === 'other' ? 'selected' : '' }}>{{ __('form.source_other') }}</option>
+                                </select>
+                            </div>
+                            <div>
                                 <label class="sr-only" for="cb-message">{{ __('form.message') }}</label>
                                 <textarea class="min-h-[6rem] w-full rounded-xl border border-[#cbd2d9] bg-white px-4 py-3 text-sm text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" id="cb-message" name="message" maxlength="5000" placeholder="{{ __('contact_page.form_message_placeholder') }}">{{ old('message') }}</textarea>
                                 @error('message')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror

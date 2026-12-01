@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="min-h-full bg-background">
 <head>
     @php
-        $isProductionEnv = ! (bool) config('app.debug');
+        $isProductionEnv = app()->environment('production');
         $gtmId = config('services.gtm.id');
         $metaPixelId = config('services.meta_pixel.id');
         $hasTracking = filled($gtmId) || filled($metaPixelId);
@@ -102,6 +102,10 @@
                 'inLanguage' => $pageLangBcp47[$currentLocaleCode] ?? 'pl-PL',
             ],
         ];
+        $ldJson = json_encode([
+            '@context' => 'https://schema.org',
+            '@graph' => $ldGraph,
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     @endphp
     <link rel="icon" href="{{ asset('media/wp-uploads/2025/01/cropped-logo_www_2025_ciemne.png') }}" sizes="any">
     <link rel="apple-touch-icon" href="{{ asset('media/wp-uploads/2025/01/cropped-logo_www_2025_ciemne.png') }}">
@@ -146,10 +150,7 @@
         </script>
         @include('partials.gtm-head', ['gtmId' => $gtmId])
     @endif
-    <script type="application/ld+json">{!! json_encode([
-        '@context' => 'https://schema.org',
-        '@graph' => $ldGraph,
-    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    <script type="application/ld+json">{!! $ldJson !!}</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-background font-sans text-primary antialiased">

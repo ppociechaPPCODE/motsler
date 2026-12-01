@@ -36,6 +36,7 @@ class ContactController extends Controller
                 replyEmail: $data['email'] ?? '',
                 phone: $data['phone'] ?? null,
                 messageBody: $data['message'] ?? '',
+                source: $data['source'] ?? null,
             ));
         } catch (\Throwable $e) {
             report($e);
