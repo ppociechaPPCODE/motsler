@@ -80,11 +80,9 @@ if (homeContactForm) {
     const homeCeName = document.getElementById('home-ce-name');
     const homeCeEmail = document.getElementById('home-ce-email');
     const homeCeMessage = document.getElementById('home-ce-message');
-    const homeCePrivacy = document.getElementById('home-ce-privacy');
     const homeCeErrName = document.getElementById('home-ce-js-err-name');
     const homeCeErrEmail = document.getElementById('home-ce-js-err-email');
     const homeCeErrMessage = document.getElementById('home-ce-js-err-message');
-    const homeCeErrPrivacy = document.getElementById('home-ce-js-err-privacy');
     const homeCeSubmit = homeContactForm.querySelector('[type="submit"]');
     const homeCeInvalid = ['border-red-500', 'ring-2', 'ring-red-500/30'];
 
@@ -143,7 +141,6 @@ if (homeContactForm) {
         homeCeClearField(homeCeName, homeCeErrName);
         homeCeClearField(homeCeEmail, homeCeErrEmail);
         homeCeClearField(homeCeMessage, homeCeErrMessage);
-        homeCeClearField(homeCePrivacy, homeCeErrPrivacy);
         if (homeCeSummary) {
             homeCeSummary.textContent = '';
             homeCeSummary.classList.add('hidden');
@@ -152,7 +149,6 @@ if (homeContactForm) {
         const nameVal = homeCeName ? homeCeName.value.trim() : '';
         const emailVal = homeCeEmail ? homeCeEmail.value.trim() : '';
         const messageVal = homeCeMessage ? homeCeMessage.value.trim() : '';
-        const privacyOk = homeCePrivacy && homeCePrivacy.checked;
         const emailOk =
             emailVal.length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
 
@@ -175,11 +171,6 @@ if (homeContactForm) {
             homeCeShowField(homeCeMessage, homeCeErrMessage, homeCeDs.ceMsgMessageMax || '');
             valid = false;
         }
-        if (!privacyOk) {
-            homeCeShowField(homeCePrivacy, homeCeErrPrivacy, homeCeDs.ceMsgPrivacy || '');
-            valid = false;
-        }
-
         if (!valid && homeCeSummary && homeCeDs.ceMsgSummary) {
             homeCeSummary.textContent = homeCeDs.ceMsgSummary;
             homeCeSummary.classList.remove('hidden');
@@ -198,7 +189,6 @@ if (homeContactForm) {
             name: [homeCeName, homeCeErrName],
             email: [homeCeEmail, homeCeErrEmail],
             message: [homeCeMessage, homeCeErrMessage],
-            privacy_accept: [homeCePrivacy, homeCeErrPrivacy],
         };
 
         Object.entries(errors).forEach(([field, messages]) => {
@@ -283,11 +273,4 @@ if (homeContactForm) {
             homeCeHideStatus();
         });
     }
-    if (homeCePrivacy && homeCeErrPrivacy) {
-        homeCePrivacy.addEventListener('change', () => {
-            if (homeCePrivacy.getAttribute('aria-invalid') === 'true')
-                homeCeClearField(homeCePrivacy, homeCeErrPrivacy);
-            homeCeHideStatus();
-        });
-    }
-}
+   }

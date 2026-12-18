@@ -165,7 +165,7 @@
         @yield('content')
     </main>
     @include('partials.footer')
-    @if ($isProductionEnv && $hasTracking)
+    @if ($hasTracking)
         @include('partials.cookie-consent', [
             'gtmId' => $gtmId,
             'metaPixelId' => $metaPixelId,

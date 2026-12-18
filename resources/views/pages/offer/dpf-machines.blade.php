@@ -258,19 +258,20 @@
                             <p class="mt-3 text-center text-lg font-bold text-primary">{{ number_format($modelPrices[$mi], 0, ',', ' ') }} zł <span class="text-sm font-semibold text-zinc-500">({{ __('offer_dpf_pricing.netto') }})</span></p>
                             <dl class="mt-6 space-y-1 border-t border-[#e2e8f0] pt-2.5 text-sm leading-5.5 text-zinc-700 sm:mt-7">
                                 <div><dt class="font-semibold text-primary">{{ __('offer_dpf.models_label_dims') }}</dt><dd>{{ __('offer_dpf.models_m'.$mi.'_dims') }}</dd></div>
-                                @if (in_array($mi, [1, 2, 3], true))
-                                    <div><dt class="font-semibold text-primary">{{ __('offer_dpf.models_label_chamber_dims') }}</dt><dd>{{ __('offer_dpf.models_m'.$mi.'_chamber_dims') }}</dd></div>
-                                @endif
+                                <div><dt class="font-semibold text-primary">{{ __('offer_dpf.models_label_chamber_dims') }}</dt><dd>{{ __('offer_dpf.models_m'.$mi.'_chamber_dims') }}</dd></div>
                                 <div><dt class="font-semibold text-primary">{{ __('offer_dpf.models_label_throughput') }}</dt><dd>{{ __('offer_dpf.models_m'.$mi.'_throughput') }}</dd></div>
                                 <div><dt class="font-semibold text-primary">{{ __('offer_dpf.models_label_cleaning') }}</dt><dd>{{ __('offer_dpf.models_m'.$mi.'_cleaning') }}</dd></div>
                             </dl>
                             <p class="mt-3 text-xs font-bold uppercase tracking-wide text-primary">{{ __('offer_dpf.models_tech_heading') }}</p>
                             <ul class="mt-2.5 space-y-2 text-sm leading-6 text-zinc-700 lg:min-h-[13rem]">
                                 @for ($ti = 1; $ti <= $techN; $ti++)
-                                    <li class="flex items-start gap-2.5 leading-6">
-                                        <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#6bd269]" aria-hidden="true"></span>
-                                        <span class="min-w-0">{{ __('offer_dpf.models_m'.$mi.'_tech_'.$ti) }}</span>
-                                    </li>
+                                    @php $techVal = __('offer_dpf.models_m'.$mi.'_tech_'.$ti); @endphp
+                                    @if ($techVal !== '' && $techVal !== 'offer_dpf.models_m'.$mi.'_tech_'.$ti)
+                                        <li class="flex items-start gap-2.5 leading-6">
+                                            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#6bd269]" aria-hidden="true"></span>
+                                            <span class="min-w-0">{{ $techVal }}</span>
+                                        </li>
+                                    @endif
                                 @endfor
                             </ul>
                             <div class="min-h-0 flex-1" aria-hidden="true"></div>
@@ -730,13 +731,17 @@
                         @error('message')
                             <p class="text-sm text-red-600">{{ $message }}</p>
                         @enderror
-                        <div class="flex items-start gap-3 rounded-xl border border-[#e8edf2] bg-[#f4f7fa] px-4 py-3.5">
-                            <input class="mt-1 h-4 w-4 shrink-0 rounded border-[#cbd2d9] text-primary focus:ring-primary" id="offer-dpf-privacy" name="privacy_accept" type="checkbox" value="1" {{ old('privacy_accept') ? 'checked' : '' }} required>
-                            <label class="text-sm leading-snug text-zinc-700" for="offer-dpf-privacy">{{ __('form.privacy_accept') }}. <span class="text-zinc-500">{{ __('offer_dpf.cta_consent_hint') }}</span> <a href="{{ locale_route('privacy', ['locale' => $l]) }}" class="font-medium text-primary underline">{{ __('footer.privacy') }}</a>.</label>
+                        <div class="rounded-xl border border-[#e8edf2] bg-[#f4f7fa] px-4 py-3.5">
+                            <p class="text-xs leading-relaxed text-zinc-600">{{ __('contact_page.callback_info') }}<a href="{{ locale_route('privacy', ['locale' => $l]) }}" class="font-medium text-primary underline">{{ __('footer.privacy') }}</a>.</p>
+                            <div class="mt-3 flex items-start gap-3">
+                                <input class="mt-1 h-4 w-4 shrink-0 rounded border-[#cbd2d9] text-primary focus:ring-primary" id="offer-dpf-marketing-email" name="marketing_email_consent" type="checkbox" value="1" {{ old('marketing_email_consent') ? 'checked' : '' }}>
+                                <label class="text-xs leading-snug text-zinc-700" for="offer-dpf-marketing-email">{{ __('contact_page.callback_consent_email') }}</label>
+                            </div>
+                            <div class="mt-3 flex items-start gap-3">
+                                <input class="mt-1 h-4 w-4 shrink-0 rounded border-[#cbd2d9] text-primary focus:ring-primary" id="offer-dpf-phone-contact" name="phone_contact_consent" type="checkbox" value="1" {{ old('phone_contact_consent') ? 'checked' : '' }}>
+                                <label class="text-xs leading-snug text-zinc-700" for="offer-dpf-phone-contact">{{ __('contact_page.callback_consent_phone') }}</label>
+                            </div>
                         </div>
-                        @error('privacy_accept')
-                            <p class="text-sm text-red-600">{{ $message }}</p>
-                        @enderror
                         <button class="mt-2 inline-flex w-full min-h-[3.25rem] items-center justify-center rounded-full bg-accent px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-accent/25 transition hover:bg-accent/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-h-[3.5rem] sm:text-lg" type="submit" aria-label="{{ __('offer_dpf.cta_submit_aria') }}">{{ __('offer_dpf.cta_submit') }}</button>
                     </form>
                 </div>

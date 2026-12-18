@@ -44,7 +44,7 @@ class ContactController extends Controller
             return $this->contactFormResponse($request, success: false, withInput: true);
         }
 
-        if (in_array($data['form_context'], ['callback', 'dpf_cennik'], true)) {
+        if (in_array($data['form_context'], ['callback', 'dpf_cennik', 'home', 'dpf_machines'], true)) {
             $consentTypes = [];
             if (! empty($data['marketing_email_consent'])) {
                 $consentTypes[] = 'email_marketing';

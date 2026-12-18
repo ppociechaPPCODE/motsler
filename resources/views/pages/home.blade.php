@@ -239,7 +239,10 @@
                                     $homeModelTechCounts = [0 => 4, 1 => 4, 2 => 4, 3 => 4];
                                 @endphp
                                 @foreach (range(1, $homeModelTechCounts[$mi] ?? 4) as $ti)
-                                    <li class="flex gap-2.5"><span class="shrink-0 text-accent" aria-hidden="true">✔</span><span>{{ __('home.models_m'.$mi.'_tech'.$ti) }}</span></li>
+                                    @php $homeTechVal = __('home.models_m'.$mi.'_tech'.$ti); @endphp
+                                    @if ($homeTechVal !== '' && $homeTechVal !== 'home.models_m'.$mi.'_tech'.$ti)
+                                        <li class="flex gap-2.5"><span class="shrink-0 text-accent" aria-hidden="true">✔</span><span>{{ $homeTechVal }}</span></li>
+                                    @endif
                                 @endforeach
                             </ul>
                         </div>
@@ -430,7 +433,7 @@
             <p class="mx-auto mt-4 max-w-[52rem] text-pretty text-center text-base leading-7 text-zinc-600 sm:mt-4 sm:text-lg sm:leading-8">{{ __('home.ce_lead_2') }}</p>
             <div class="mt-10 grid grid-cols-1 gap-10 lg:mt-12 lg:grid-cols-2 lg:items-start lg:gap-12 xl:gap-14">
                 <div>
-                    <form id="home-contact-form" class="rounded-2xl border border-[#e2e8f0] bg-white p-6 shadow-md shadow-black/5 sm:p-8" method="post" action="{{ locale_route('contact.store', ['locale' => $l]) }}" novalidate data-ce-msg-summary="{{ __('form.validation_summary') }}" data-ce-msg-required="{{ __('form.validation_required_field') }}" data-ce-msg-email-invalid="{{ __('form.validation_email_invalid') }}" data-ce-msg-privacy="{{ __('form.validation_privacy_required') }}" data-ce-msg-message-max="{{ __('form.validation_message_max') }}" data-ce-msg-sent="{{ __('form.sent') }}" data-ce-msg-error="{{ __('contact.mail_failed') }}">
+                    <form id="home-contact-form" class="rounded-2xl border border-[#e2e8f0] bg-white p-6 shadow-md shadow-black/5 sm:p-8" method="post" action="{{ locale_route('contact.store', ['locale' => $l]) }}" novalidate data-ce-msg-summary="{{ __('form.validation_summary') }}" data-ce-msg-required="{{ __('form.validation_required_field') }}" data-ce-msg-email-invalid="{{ __('form.validation_email_invalid') }}" data-ce-msg-message-max="{{ __('form.validation_message_max') }}" data-ce-msg-sent="{{ __('form.sent') }}" data-ce-msg-error="{{ __('contact.mail_failed') }}">
                         @csrf
                         <input type="hidden" name="form_context" value="home">
                         @if (session('contact_sent'))
@@ -476,14 +479,17 @@
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                         <p id="home-ce-js-err-message" class="mt-1 hidden text-sm text-red-600" role="status"></p>
-                        <div class="mt-5 flex items-start gap-3">
-                            <input class="home-ce-input mt-1 h-4 w-4 shrink-0 rounded border-[#cbd2d9] text-primary focus:ring-primary" id="home-ce-privacy" name="privacy_accept" type="checkbox" value="1" {{ old('privacy_accept') ? 'checked' : '' }} required aria-describedby="home-ce-js-err-privacy">
-                            <label class="text-sm leading-snug text-zinc-800" for="home-ce-privacy">{{ __('home.ce_privacy_before') }} <a href="{{ locale_route('privacy', ['locale' => $l]) }}" class="font-medium text-primary underline">{{ __('footer.privacy') }}</a>.</label>
+                        <div class="mt-5 rounded-xl border border-[#e8edf2] bg-[#f4f7fa] px-4 py-3.5">
+                            <p class="text-xs leading-relaxed text-zinc-600">{{ __('contact_page.callback_info') }}<a href="{{ locale_route('privacy', ['locale' => $l]) }}" class="font-medium text-primary underline">{{ __('footer.privacy') }}</a>.</p>
+                            <div class="mt-3 flex items-start gap-3">
+                                <input class="home-ce-input mt-1 h-4 w-4 shrink-0 rounded border-[#cbd2d9] text-primary focus:ring-primary" id="home-ce-marketing-email" name="marketing_email_consent" type="checkbox" value="1" {{ old('marketing_email_consent') ? 'checked' : '' }}>
+                                <label class="text-xs leading-snug text-zinc-700" for="home-ce-marketing-email">{{ __('contact_page.callback_consent_email') }}</label>
+                            </div>
+                            <div class="mt-3 flex items-start gap-3">
+                                <input class="home-ce-input mt-1 h-4 w-4 shrink-0 rounded border-[#cbd2d9] text-primary focus:ring-primary" id="home-ce-phone-contact" name="phone_contact_consent" type="checkbox" value="1" {{ old('phone_contact_consent') ? 'checked' : '' }}>
+                                <label class="text-xs leading-snug text-zinc-700" for="home-ce-phone-contact">{{ __('contact_page.callback_consent_phone') }}</label>
+                            </div>
                         </div>
-                        @error('privacy_accept')
-                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                        <p id="home-ce-js-err-privacy" class="mt-1 hidden text-sm text-red-600" role="status"></p>
                         <button class="mt-6 inline-flex min-h-[3rem] w-full items-center justify-center rounded-full bg-accent px-8 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white shadow-lg shadow-black/20 transition hover:bg-accent/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="submit">{{ __('home.ce_submit') }}</button>
                     </form>
                     <p class="mt-5 text-center text-sm font-medium text-zinc-600 sm:text-left">{{ __('home.ce_form_note') }}</p>
