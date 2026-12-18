@@ -31,7 +31,7 @@ class ContactFormMail extends Mailable
 
         return new Envelope(
             subject: (string) __('contact.mail_subject_with_form', [
-                'form' => (string) __('contact.mail_form_source_'.$this->formContext, $this->formContext),
+                'form' => (string) __('contact.mail_form_source_'.$this->formContext),
             ]),
             replyTo: $reply,
         );
