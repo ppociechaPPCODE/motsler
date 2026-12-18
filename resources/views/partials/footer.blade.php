@@ -16,6 +16,7 @@
                     <li><a class="text-white/85 transition hover:text-[#6bd269]" href="{{ locale_route('home', ['locale' => $l]) }}">{{ __('nav.home') }}</a></li>
                     <li><a class="text-white/85 transition hover:text-[#6bd269]" href="{{ locale_route('offer.index', ['locale' => $l]) }}">{{ __('page.offer') }}</a></li>
                     <li><a class="text-white/85 transition hover:text-[#6bd269]" href="{{ locale_route('offer.dpf', ['locale' => $l]) }}">{{ __('nav.offer_dpf') }}</a></li>
+                    <li><a class="text-white/85 transition hover:text-[#6bd269]" href="{{ locale_route('offer.dpf_pricing', ['locale' => $l]) }}">{{ __('nav.offer_dpf_pricing') }}</a></li>
                     <li><a class="text-white/85 transition hover:text-[#6bd269]" href="{{ locale_route('contact', ['locale' => $l]) }}">{{ __('nav.contact') }}</a></li>
                 </ul>
             </div>

@@ -5,6 +5,7 @@ return [
         'pl' => [
             'offer_index' => 'oferta',
             'offer_dpf' => 'maszyny-do-dpf',
+            'offer_dpf_pricing' => 'maszyny-do-dpf/cennik',
             'offer_workshop_washers' => 'myjki-warsztatowe',
             'offer_pressure_washers' => 'myjki-cisnieniowe',
             'chemia' => 'chemia',
@@ -19,6 +20,7 @@ return [
         'en' => [
             'offer_index' => 'offer',
             'offer_dpf' => 'dpf-machines',
+            'offer_dpf_pricing' => 'dpf-machines/pricing',
             'offer_workshop_washers' => 'workshop-washers',
             'offer_pressure_washers' => 'pressure-washers',
             'chemia' => 'chemistry',
@@ -33,6 +35,7 @@ return [
         'fr' => [
             'offer_index' => 'offre',
             'offer_dpf' => 'machines-dpf',
+            'offer_dpf_pricing' => 'machines-dpf/prix',
             'offer_workshop_washers' => 'laveuses-atelier',
             'offer_pressure_washers' => 'nettoyeurs-haute-pression',
             'chemia' => 'chimie',
@@ -47,6 +50,7 @@ return [
         'cz' => [
             'offer_index' => 'offer',
             'offer_dpf' => 'dpf-machines',
+            'offer_dpf_pricing' => 'dpf-machines/pricing',
             'offer_workshop_washers' => 'workshop-washers',
             'offer_pressure_washers' => 'pressure-washers',
             'chemia' => 'chemistry',
@@ -61,6 +65,7 @@ return [
         'de' => [
             'offer_index' => 'angebot',
             'offer_dpf' => 'dpf-maschinen',
+            'offer_dpf_pricing' => 'dpf-maschinen/preise',
             'offer_workshop_washers' => 'werkstattwaschanlagen',
             'offer_pressure_washers' => 'hochdruckreiniger',
             'chemia' => 'chemie',
@@ -75,6 +80,7 @@ return [
         'sk' => [
             'offer_index' => 'offer',
             'offer_dpf' => 'dpf-machines',
+            'offer_dpf_pricing' => 'dpf-machines/pricing',
             'offer_workshop_washers' => 'workshop-washers',
             'offer_pressure_washers' => 'pressure-washers',
             'chemia' => 'chemistry',
@@ -89,6 +95,7 @@ return [
         'hu' => [
             'offer_index' => 'offer',
             'offer_dpf' => 'dpf-machines',
+            'offer_dpf_pricing' => 'dpf-machines/araz',
             'offer_workshop_washers' => 'workshop-washers',
             'offer_pressure_washers' => 'pressure-washers',
             'chemia' => 'chemistry',

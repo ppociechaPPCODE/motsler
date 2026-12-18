@@ -47,6 +47,7 @@ foreach ($supportedLocales as $locale) {
         Route::middleware(['locale'])->group(function () use ($locale, $p) {
             Route::get($p['offer_index'], [OfferController::class, 'index'])->name("{$locale}.offer.index");
             Route::get($p['offer_dpf'], [OfferController::class, 'dpfMachines'])->name("{$locale}.offer.dpf");
+            Route::get($p['offer_dpf_pricing'], [OfferController::class, 'dpfPricing'])->name("{$locale}.offer.dpf_pricing");
             Route::get($p['offer_workshop_washers'], [OfferController::class, 'workshopWashers'])->name("{$locale}.offer.workshop_washers");
             Route::get($p['offer_pressure_washers'], [OfferController::class, 'pressureWashers'])->name("{$locale}.offer.pressure_washers");
             Route::get($p['chemia'], [SolutionsController::class, 'chemical'])->name("{$locale}.solutions.chemia");
@@ -67,6 +68,7 @@ foreach ($supportedLocales as $locale) {
         Route::get('/', [HomeController::class, 'index'])->name("{$locale}.home");
         Route::get($p['offer_index'], [OfferController::class, 'index'])->name("{$locale}.offer.index");
         Route::get($p['offer_dpf'], [OfferController::class, 'dpfMachines'])->name("{$locale}.offer.dpf");
+        Route::get($p['offer_dpf_pricing'], [OfferController::class, 'dpfPricing'])->name("{$locale}.offer.dpf_pricing");
         Route::get($p['offer_workshop_washers'], [OfferController::class, 'workshopWashers'])->name("{$locale}.offer.workshop_washers");
         Route::get($p['offer_pressure_washers'], [OfferController::class, 'pressureWashers'])->name("{$locale}.offer.pressure_washers");
         Route::get($p['chemia'], [SolutionsController::class, 'chemical'])->name("{$locale}.solutions.chemia");

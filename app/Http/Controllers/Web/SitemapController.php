@@ -15,6 +15,7 @@ class SitemapController extends Controller
         $suffixes = [
             'offer.index',
             'offer.dpf',
+            'offer.dpf_pricing',
             'solutions.chemia',
             'about',
             'contact',

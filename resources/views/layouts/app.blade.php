@@ -64,6 +64,8 @@
                 'sameAs' => [
                     'https://www.facebook.com/motsler',
                     'https://www.youtube.com/channel/UCY5IzZEW_VpVeDcwte-iDnw',
+                    'https://www.google.com/maps?cid=14436462837565677809',
+                    'https://motsler24.pl',
                 ],
                 'address' => [
                     '@type' => 'PostalAddress',

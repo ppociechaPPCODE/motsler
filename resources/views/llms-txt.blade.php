@@ -4,6 +4,7 @@
         'home' => 'home',
         'offer_index' => 'offer.index',
         'offer_dpf' => 'offer.dpf',
+        'offer_dpf_pricing' => 'offer.dpf_pricing',
         'solutions_chemia' => 'solutions.chemia',
         'contact' => 'contact',
         'privacy' => 'privacy',

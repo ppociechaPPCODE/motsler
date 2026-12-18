@@ -232,8 +232,8 @@
             <h2 class="text-center text-3xl font-semibold leading-tight text-primary sm:text-4xl">{{ __('offer_dpf.models_heading') }}</h2>
         </div>
         <div class="mx-auto mt-12 w-full max-w-[1200px] lg:px-0">
-            <div class="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth scroll-pl-6 scroll-pr-6 px-6 pb-4 [scrollbar-width:none] [-ms-overflow-style:none] sm:scroll-pl-10 sm:scroll-pr-10 sm:px-10 lg:mx-auto lg:grid lg:max-w-[1200px] lg:grid-cols-3 lg:items-stretch lg:gap-8 lg:overflow-visible lg:scroll-pl-0 lg:scroll-pr-0 lg:px-6 lg:pb-0 lg:snap-none xl:px-0 [&::-webkit-scrollbar]:hidden">
-                @foreach ([1, 2, 3] as $mi)
+            <div class="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth scroll-pl-6 scroll-pr-6 px-6 pb-4 [scrollbar-width:none] [-ms-overflow-style:none] sm:scroll-pl-10 sm:scroll-pr-10 sm:px-10 lg:mx-auto lg:grid lg:max-w-[1200px] lg:grid-cols-2 xl:grid-cols-4 lg:items-stretch lg:gap-8 lg:overflow-visible lg:scroll-pl-0 lg:scroll-pr-0 lg:px-6 lg:pb-0 lg:snap-none xl:px-0 [&::-webkit-scrollbar]:hidden">
+                @foreach ([0, 1, 2, 3] as $mi)
                     @php
                         $techN = in_array($mi, [2, 3], true) ? 5 : 4;
                         $isDual = $mi === 3;
@@ -279,6 +279,12 @@
                         </div>
                     </article>
                 @endforeach
+            </div>
+            <div class="mx-auto mt-8 w-full max-w-[1200px] px-6 sm:px-10 lg:px-6 xl:px-0">
+                <p class="text-center text-sm leading-7 text-zinc-700 sm:text-base">
+                    {{ __('offer_dpf.models_pricing_hint') }}
+                    <a href="{{ locale_route('offer.dpf_pricing', ['locale' => app()->getLocale()]) }}" class="font-semibold text-primary underline decoration-accent underline-offset-2 transition hover:text-accent">{{ __('offer_dpf.models_pricing_link') }}</a>
+                </p>
             </div>
         </div>
     </section>

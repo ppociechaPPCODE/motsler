@@ -1,6 +1,33 @@
 @extends('layouts.app')
 @section('title', ($activeCategory?->name ? $activeCategory->name.' — ' : '').__('page.blog'))
 @section('meta_description', __('page.seo_description_blog'))
+@push('head')
+@php
+    $l = app()->getLocale();
+    $siteUrl = rtrim(config('app.url'), '/');
+@endphp
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'Blog',
+            'name' => __('page.blog'),
+            'description' => __('page.seo_description_blog'),
+            'url' => $siteUrl.'/'.$l.'/blog',
+            'publisher' => ['@id' => $siteUrl.'#organization'],
+        ],
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => __('page.home'), 'item' => $siteUrl],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => __('page.blog')],
+            ],
+        ],
+    ],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+</script>
+@endpush
 @section('content')
 @php
     $tagMod = fn (?string $key) => match ($key) {

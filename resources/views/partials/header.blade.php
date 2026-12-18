@@ -15,6 +15,7 @@
                 <div class="absolute left-0 top-full z-50 hidden pt-2 group-hover:block" role="navigation" aria-label="{{ __('aria.offer_submenu') }}">
                     <div class="min-w-[16rem] rounded-lg border border-zinc-200 bg-white p-2 shadow-lg">
                         <a class="block rounded-md px-3 py-2 text-base text-primary hover:bg-zinc-50" href="{{ locale_route('offer.dpf', ['locale' => $l]) }}">{{ __('nav.offer_dpf') }}</a>
+                        <a class="block rounded-md px-3 py-2 text-base text-primary hover:bg-zinc-50" href="{{ locale_route('offer.dpf_pricing', ['locale' => $l]) }}">{{ __('nav.offer_dpf_pricing') }}</a>
                         <a class="block rounded-md px-3 py-2 text-base text-primary hover:bg-zinc-50" href="{{ locale_route('solutions.chemia', ['locale' => $l]) }}">{{ __('nav.offer_cleaning_agents') }}</a>
                     </div>
                 </div>
@@ -33,6 +34,7 @@
                     <a class="mb-2 block rounded-full bg-accent px-3 py-2 text-center text-sm font-semibold text-white transition hover:bg-accent/90" href="{{ locale_route('contact', ['locale' => $l]) }}">{{ __('nav.consultation') }}</a>
                     <a class="block rounded-md px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50" href="{{ locale_route('offer.index', ['locale' => $l]) }}">{{ __('page.offer') }}</a>
                     <a class="block rounded-md px-3 py-2 pl-6 text-sm text-zinc-600 hover:bg-zinc-50" href="{{ locale_route('offer.dpf', ['locale' => $l]) }}">{{ __('nav.offer_dpf') }}</a>
+                    <a class="block rounded-md px-3 py-2 pl-6 text-sm text-zinc-600 hover:bg-zinc-50" href="{{ locale_route('offer.dpf_pricing', ['locale' => $l]) }}">{{ __('nav.offer_dpf_pricing') }}</a>
                     <a class="block rounded-md px-3 py-2 pl-6 text-sm text-zinc-600 hover:bg-zinc-50" href="{{ locale_route('solutions.chemia', ['locale' => $l]) }}">{{ __('nav.offer_cleaning_agents') }}</a>
                     <a class="block rounded-md px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-50" href="{{ locale_route('contact', ['locale' => $l]) }}">{{ __('nav.contact') }}</a>
                 </div>

@@ -26,4 +26,9 @@ class OfferController extends Controller
     {
         return view('pages.offer.pressure-washers');
     }
+
+    public function dpfPricing(): View
+    {
+        return view('pages.offer.dpf-pricing');
+    }
 }

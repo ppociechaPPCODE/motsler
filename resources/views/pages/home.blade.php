@@ -202,8 +202,8 @@
         <div class="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-10 sm:py-16 lg:py-20">
             <h2 id="home-models-heading" class="mx-auto max-w-[52rem] text-balance text-center text-2xl font-semibold leading-tight text-primary sm:text-3xl md:text-[2rem] md:leading-[1.25]">{{ __('home.models_heading') }}</h2>
             <p class="mx-auto mt-5 max-w-[52rem] text-pretty text-center text-base leading-7 text-zinc-600 sm:mt-6 sm:text-lg sm:leading-8">{{ __('home.models_lead') }}</p>
-            <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-8">
-                @foreach ([1, 2, 3] as $mi)
+            <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-2 xl:grid-cols-4 lg:gap-8">
+                @foreach ([0, 1, 2, 3] as $mi)
                     @php
                         $homeIsDualModel = $mi === 3;
                     @endphp
@@ -236,7 +236,7 @@
                             <p class="text-xs font-bold uppercase tracking-wide text-primary">{{ __('home.models_tech_label') }}</p>
                             <ul class="mt-3 space-y-2 text-sm leading-snug text-zinc-800" role="list">
                                 @php
-                                    $homeModelTechCounts = [1 => 4, 2 => 4, 3 => 4];
+                                    $homeModelTechCounts = [0 => 4, 1 => 4, 2 => 4, 3 => 4];
                                 @endphp
                                 @foreach (range(1, $homeModelTechCounts[$mi] ?? 4) as $ti)
                                     <li class="flex gap-2.5"><span class="shrink-0 text-accent" aria-hidden="true">✔</span><span>{{ __('home.models_m'.$mi.'_tech'.$ti) }}</span></li>

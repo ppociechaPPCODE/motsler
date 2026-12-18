@@ -5,9 +5,39 @@
         $src = $post->excerpt ?: strip_tags($post->body);
         $desc = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', $src)), 160);
     }
+    $l = app()->getLocale();
+    $siteUrl = rtrim(config('app.url'), '/');
 @endphp
 @section('title', $post->title)
 @section('meta_description', $desc)
+@push('head')
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'Article',
+            'headline' => $post->title,
+            'description' => $desc,
+            'image' => $post->featured_image ? $siteUrl.'/storage/'.$post->featured_image : null,
+            'datePublished' => $post->published_at?->toIso8601String(),
+            'dateModified' => $post->updated_at?->toIso8601String(),
+            'author' => ['@type' => 'Organization', 'name' => __('site.name')],
+            'publisher' => ['@id' => $siteUrl.'#organization'],
+            'mainEntityOfPage' => $siteUrl.'/'.$l.'/blog/'.$post->slug,
+        ],
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => __('page.home'), 'item' => $siteUrl],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => __('page.blog'), 'item' => $siteUrl.'/'.$l.'/blog'],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $post->title],
+            ],
+        ],
+    ],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+</script>
+@endpush
 @section('content')
 @php
     $l = app()->getLocale();
