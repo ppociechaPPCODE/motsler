@@ -44,7 +44,7 @@ class ContactController extends Controller
             return $this->contactFormResponse($request, success: false, withInput: true);
         }
 
-        if ($data['form_context'] === 'callback') {
+        if (in_array($data['form_context'], ['callback', 'dpf_cennik'], true)) {
             $consentTypes = [];
             if (! empty($data['marketing_email_consent'])) {
                 $consentTypes[] = 'email_marketing';
@@ -83,6 +83,7 @@ class ContactController extends Controller
         $anchor = match ($formContext) {
             'home' => 'home-contact-expert',
             'dpf_machines' => 'offer-dpf-form',
+            'dpf_cennik' => 'kontakt',
             'callback' => 'contact-callback-form',
             default => null,
         };

@@ -221,13 +221,17 @@
                     @error('message')
                         <p class="text-sm text-red-600">{{ $message }}</p>
                     @enderror
-                    <div class="flex items-start gap-3 rounded-xl border border-[#e8edf2] bg-[#f4f7fa] px-4 py-3.5">
-                        <input class="mt-1 h-4 w-4 shrink-0 rounded border-[#cbd2d9] text-primary focus:ring-primary" id="pricing-privacy" name="privacy_accept" type="checkbox" value="1" {{ old('privacy_accept') ? 'checked' : '' }} required>
-                        <label class="text-sm leading-snug text-zinc-700" for="pricing-privacy">{{ __('form.privacy_accept') }}. <span class="text-zinc-500">{{ __('offer_dpf.cta_consent_hint') }}</span> <a href="{{ locale_route('privacy', ['locale' => $l]) }}" class="font-medium text-primary underline">{{ __('footer.privacy') }}</a>.</label>
+                    <div class="rounded-xl border border-[#e8edf2] bg-[#f4f7fa] px-4 py-3.5">
+                        <p class="text-xs leading-relaxed text-zinc-600">{{ __('contact_page.callback_info') }}<a href="{{ locale_route('privacy', ['locale' => $l]) }}" class="font-medium text-primary underline">{{ __('footer.privacy') }}</a>.</p>
+                        <div class="mt-3 flex items-start gap-3">
+                            <input class="mt-1 h-4 w-4 shrink-0 rounded border-[#cbd2d9] text-primary focus:ring-primary" id="pricing-marketing-email" name="marketing_email_consent" type="checkbox" value="1" {{ old('marketing_email_consent') ? 'checked' : '' }}>
+                            <label class="text-xs leading-snug text-zinc-700" for="pricing-marketing-email">{{ __('contact_page.callback_consent_email') }}</label>
+                        </div>
+                        <div class="mt-3 flex items-start gap-3">
+                            <input class="mt-1 h-4 w-4 shrink-0 rounded border-[#cbd2d9] text-primary focus:ring-primary" id="pricing-phone-contact" name="phone_contact_consent" type="checkbox" value="1" {{ old('phone_contact_consent') ? 'checked' : '' }}>
+                            <label class="text-xs leading-snug text-zinc-700" for="pricing-phone-contact">{{ __('contact_page.callback_consent_phone') }}</label>
+                        </div>
                     </div>
-                    @error('privacy_accept')
-                        <p class="text-sm text-red-600">{{ $message }}</p>
-                    @enderror
                     <button class="inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white shadow-md transition hover:bg-accent/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="submit">{{ __('offer_dpf.s12_submit') }}</button>
                 </form>
             </div>
@@ -236,8 +240,21 @@
 </div>
 
 <script>
+const roiMessages = {
+    err_missing: @json(__('offer_dpf_pricing.err_missing')),
+    err_price: @json(__('offer_dpf_pricing.err_price')),
+    result_text: @json(__('offer_dpf_pricing.result_text')),
+};
 document.getElementById('roi-form').addEventListener('submit', function(e) {
     e.preventDefault();
+    const resultDiv = document.getElementById('roi-result');
+    const resultText = document.getElementById('result-text');
+    const basicNote = document.getElementById('result-basic-note');
+    // clean previous result before every calculation
+    resultDiv.classList.add('hidden');
+    resultText.textContent = '';
+    basicNote.classList.add('hidden');
+
     const modelSelect = document.getElementById('model');
     const machinePrice = parseFloat(modelSelect.value);
     const isBasic = modelSelect.value === '79000';
@@ -245,24 +262,24 @@ document.getElementById('roi-form').addEventListener('submit', function(e) {
     const servicePrice = parseFloat(document.getElementById('service-price').value);
     const costPerFilter = parseFloat(document.getElementById('cost-per-filter').value) || 0;
 
-    if (!filtersPerMonth || !servicePrice) {
-        alert('Wypełnij wszystkie pola');
+    if (!filtersPerMonth || filtersPerMonth <= 0 || !servicePrice || servicePrice <= 0) {
+        alert(roiMessages.err_missing);
         return;
     }
 
     const profitPerFilter = servicePrice - costPerFilter;
     if (profitPerFilter <= 0) {
-        alert('Cena usługi musi być wyższa niż koszt na filtr');
+        alert(roiMessages.err_price);
         return;
     }
 
     const filtersToBreakEven = Math.ceil(machinePrice / profitPerFilter);
     const monthsToBreakEven = Math.ceil(filtersToBreakEven / filtersPerMonth);
 
-    const resultDiv = document.getElementById('roi-result');
-    const resultText = document.getElementById('result-text');
-    const basicNote = document.getElementById('result-basic-note');
-    resultText.textContent = `Zwrot inwestycji: ${filtersToBreakEven} filtrów, czyli około ${monthsToBreakEven} miesięcy przy ${filtersPerMonth} filtrach miesięcznie.`;
+    resultText.textContent = roiMessages.result_text
+        .replace('{filters}', filtersToBreakEven)
+        .replace('{months}', monthsToBreakEven)
+        .replace('{perMonth}', filtersPerMonth);
     basicNote.classList.toggle('hidden', !isBasic);
     resultDiv.classList.remove('hidden');
 });
@@ -311,11 +328,12 @@ document.getElementById('roi-form').addEventListener('submit', function(e) {
         'mainEntity' => $faqItems,
     ];
 @endphp
-<script type="application/ld+json">
-{!! json_encode([
-    '@context' => 'https://schema.org',
-    '@graph' => $graph,
-], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-</script>
+@php
+    $ldJson = json_encode([
+        '@context' => 'https://schema.org',
+        '@graph' => $graph,
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+@endphp
+<script type="application/ld+json">{!! $ldJson !!}</script>
 @endpush
 @endsection

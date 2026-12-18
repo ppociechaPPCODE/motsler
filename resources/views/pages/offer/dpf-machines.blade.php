@@ -1,9 +1,6 @@
 @extends('layouts.app')
 @section('title', __('offer_dpf.seo_title'))
 @section('meta_description', __('offer_dpf.seo_description'))
-@push('head')
-    <meta name="keywords" content="{{ __('offer_dpf.seo_keywords') }}">
-@endpush
 @section('content')
 @php
     $offerDpfVideoEmbed = 'https://www.youtube.com/embed/D0AgmAUlSpQ?si=VWxfZQKGF6GZfXit&autoplay=1&mute=1&loop=1&playlist=D0AgmAUlSpQ&controls=0&rel=0&modestbranding=1&playsinline=1';
@@ -255,6 +252,10 @@
                         <div class="flex min-h-0 flex-1 flex-col p-6 sm:p-7">
                             <h3 class="text-center text-xl font-bold text-primary sm:text-2xl">{{ __('offer_dpf.models_m'.$mi.'_title') }}</h3>
                             <p class="mt-3 text-balance text-center text-sm leading-7 text-zinc-700 sm:text-[0.9375rem]">{{ __('offer_dpf.models_m'.$mi.'_desc') }}</p>
+                            @php
+                                $modelPrices = [0 => 79000, 1 => 89000, 2 => 99000, 3 => 139000];
+                            @endphp
+                            <p class="mt-3 text-center text-lg font-bold text-primary">{{ number_format($modelPrices[$mi], 0, ',', ' ') }} zł <span class="text-sm font-semibold text-zinc-500">({{ __('offer_dpf_pricing.netto') }})</span></p>
                             <dl class="mt-6 space-y-1 border-t border-[#e2e8f0] pt-2.5 text-sm leading-5.5 text-zinc-700 sm:mt-7">
                                 <div><dt class="font-semibold text-primary">{{ __('offer_dpf.models_label_dims') }}</dt><dd>{{ __('offer_dpf.models_m'.$mi.'_dims') }}</dd></div>
                                 @if (in_array($mi, [1, 2, 3], true))
@@ -273,8 +274,9 @@
                                 @endfor
                             </ul>
                             <div class="min-h-0 flex-1" aria-hidden="true"></div>
-                            <div class="mt-6">
-                                <a href="#offer-dpf-form" class="inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white shadow-md transition hover:bg-accent/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{{ __('offer_dpf.hero_cta_offer') }}</a>
+                            <div class="mt-6 space-y-2">
+                                <a href="{{ locale_route('offer.dpf_pricing', ['locale' => $l]) }}" class="inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white shadow-md transition hover:bg-accent/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{{ __('offer_dpf.models_pricing_link') }}</a>
+                                <a href="#offer-dpf-form" class="inline-flex w-full items-center justify-center rounded-full border-2 border-accent bg-white px-5 py-3 text-center text-sm font-semibold text-primary transition hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{{ __('offer_dpf.hero_cta_offer') }}</a>
                             </div>
                         </div>
                     </article>
@@ -283,7 +285,7 @@
             <div class="mx-auto mt-8 w-full max-w-[1200px] px-6 sm:px-10 lg:px-6 xl:px-0">
                 <p class="text-center text-sm leading-7 text-zinc-700 sm:text-base">
                     {{ __('offer_dpf.models_pricing_hint') }}
-                    <a href="{{ locale_route('offer.dpf_pricing', ['locale' => app()->getLocale()]) }}" class="font-semibold text-primary underline decoration-accent underline-offset-2 transition hover:text-accent">{{ __('offer_dpf.models_pricing_link') }}</a>
+                    <a href="{{ locale_route('offer.dpf_pricing', ['locale' => $l]) }}" class="font-semibold text-primary underline decoration-accent underline-offset-2 transition hover:text-accent">{{ __('offer_dpf.models_pricing_link') }}</a>
                 </p>
             </div>
         </div>
