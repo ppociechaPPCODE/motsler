@@ -45,7 +45,9 @@
             <p>Projektuję maszyny Motsler i pomagam serwisom w całej Europie zarabiać na regeneracji DPF. Na tym blogu dzielę się konkretną wiedzą techniczną i biznesową, której nie znajdziesz nigdzie indziej.</p>
             <a href="{{ $contactUrl }}" class="blog-btn-contact blog-btn-contact--hero">DARMOWA KONSULTACJA</a>
         </div>
-        <div class="blog-hero__photo" role="presentation">TWOJE ZDJĘCIE<br>(Sebastian przy maszynie)</div>
+        <div class="blog-hero__photo">
+            <img src="{{ asset('images/foto.png') }}" alt="Sebastian Tkacz" loading="lazy" decoding="async">
+        </div>
     </section>
     <nav class="blog-cat-nav" aria-label="Kategorie bloga">
         @if ($categories->isNotEmpty())

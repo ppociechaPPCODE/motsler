@@ -42,18 +42,19 @@
 }
 
 .blog-hero__photo {
-    display: flex;
     flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
     width: min(100%, 21.875rem);
     aspect-ratio: 1;
+    overflow: hidden;
     border: 4px solid var(--blog-white);
     border-radius: 1.25rem;
-    background: #222222;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    font-weight: 700;
-    text-align: center;
+}
+
+.blog-hero__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .blog-cat-nav {

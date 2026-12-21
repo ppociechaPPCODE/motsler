@@ -72,7 +72,7 @@
                         @foreach ($products as $p)
                             <tr class="border-t border-[#e2e8f0] {{ $loop->iteration % 2 === 0 ? 'bg-[#f8fafc]' : 'bg-white' }}">
                                 <td class="px-3 py-4 align-middle font-medium text-primary sm:px-5 sm:py-5">{{ $p['name'] }}</td>
-                                <td class="px-3 py-4 align-middle sm:px-5 sm:py-5">
+                                <td class="whitespace-nowrap px-3 py-4 align-middle sm:px-5 sm:py-5">
                                     <span class="text-lg font-bold text-primary">{{ number_format($p['price'], 0, ',', ' ') }} zł</span>
                                     <span class="ml-1 text-xs text-zinc-500">{{ __('offer_dpf_pricing.netto') }}</span>
                                 </td>
